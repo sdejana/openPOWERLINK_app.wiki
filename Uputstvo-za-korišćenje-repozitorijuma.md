@@ -1,4 +1,4 @@
-## ![Logo](imgs/folder.png) Struktura repozitorijuma
+## ![folder](imgs/folder.png) Struktura repozitorijuma
 
 ## Preuzimanje repozitorijuma 
 
