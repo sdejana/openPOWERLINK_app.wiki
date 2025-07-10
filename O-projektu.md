@@ -22,7 +22,7 @@ Ovi fajlovi omogućavaju aplikaciji da ispravno komunicira sa uređajima u POWER
 
 #### Podešavanje i pokretanje openConfiguratora kroz Eclipse C&C++ 2020 okruženje
 
-Potrebno je preuzeti Eclipse C&C++ 2020 verziju zbog kompatibilnosti sa openConfigurator plug-in - om, a što se može učiniti klikom na [link](https://www.eclipse.org/downloads/packages/release/2020-03/r). Potrebno je preuzeti verziju Eclipse-a u skladu sa korištenim oeprtivnim sistemom. 
+Potrebno je preuzeti Eclipse C&C++ 2020 verziju zbog kompatibilnosti sa openConfigurator plug-in - om, a što se može učiniti klikom na [link](https://www.eclipse.org/downloads/packages/release/2020-03/r). Takođe, potrebno je voditi računa o korištenom operativnom sistemu i u skladu sa tim izabrati verziju za preuzimanje.
 ### Analiza postojećeg koda
 ### Analiza hardverskog dijela
 ### Integracija sistema i testiranje
