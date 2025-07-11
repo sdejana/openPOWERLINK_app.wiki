@@ -25,11 +25,25 @@ Ovi fajlovi omogućavaju aplikaciji da ispravno komunicira sa uređajima u POWER
 
 Potrebno je preuzeti Eclipse C&C++ 2020 verziju zbog kompatibilnosti sa openConfigurator plug-in - om, a što se može učiniti klikom na [link](https://www.eclipse.org/downloads/packages/release/2020-03/r). Takođe, potrebno je voditi računa o korištenom operativnom sistemu i u skladu sa tim izabrati verziju za preuzimanje. \
 Nakon preuzimanja, potrebno je raspakovati .zip datoteku u željeni direktorijum. Pošto Eclipse C&C++ 2020 koristi Java 8 verziju, nije potrebno ručno podešavati verziju Java JDK koji će se koristiti. 
-Eclipse se pokreće dvoklikom na .exe datoteku koja se nalazi u raspakovanom direktorijumu. Nakon pokretanja aplikacije, otvara se prozor koji od korisnika zahtijeva da izabere radni direktorijum gdje će se čuvati projekti, postavke projekata i lokalne konfiguracije. 
+Eclipse se pokreće dvoklikom na .exe datoteku koja se nalazi u raspakovanom direktorijumu. Nakon pokretanja aplikacije, otvara se prozor koji od korisnika zahtijeva da izabere radni direktorijum gdje će se čuvati projekti, postavke projekata i lokalne konfiguracije. \
 ![slika]()
-Nakon odabira radnog direktorijuma, otvara se početna strana samog programa. Sada je potrebno dodati plug-in za openPOWERLINK tipove projekta. 
-![slika]()
-![slika]()
+Nakon odabira radnog direktorijuma, otvara se početna strana samog programa. Sada je potrebno dodati plug-in za openPOWERLINK tipove projekta. \
+![slika]()\
+![slika]()\
+Moguće je odabrati postojeću POWERLINK mrežu, te je uvesti kao projekat, a potom analizirati čvorove u mreži i konfiguraciju.
+![slika]() \
+U dostupnoj implementaciji jedne mreže sa tri čvora - dva CN i jednog MN koristi se osmobitni prenos podataka. Neke od osnovnih osobina su: 
+- **Veličina procesne slike:**
+  - Ulaz: `1 byte` po CN čvoru
+  - Izlaz: `1 byte` po CN čvoru
+- **PDO mapiranje (Object Dictionary)**
+
+| Objekat (indeks)        | Podobjekat (podindeks) | Opis                      | Tip    |
+|----------------|-----------|---------------------------|--------|
+| `0x6000`       | `0x01`    | Digitalni ulaz   | `UINT8` |
+| `0x6200`       | `0x01`    | Digitalni izlaz | `UINT8` |
+
+
 ### Analiza postojećeg koda
 ### Analiza hardverskog dijela
 ### Integracija sistema i testiranje
