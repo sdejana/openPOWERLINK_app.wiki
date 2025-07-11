@@ -18,11 +18,18 @@ Na osnovu definisane konfiguracije, openCONFIGURATOR generiše izlazne fajlove p
 * **mnobd.cdc** (Master Node Object Dictionary) – sadrži kompletnu konfiguraciju mreže, uključujući sve Controlled Node uređaje, njihove komunikacione parametre i mapiranja. Koristi se za inicijalizaciju i podešavanje Master Node-a u toku pokretanja mreže.
 * **xap.h** – generisani C header fajl koji sadrži strukture koje opisuju procesnu sliku (process image). Može se direktno uključiti u izvorni kod aplikacije, omogućavajući programski pristup ulaznim i izlaznim podacima uređaja.
 * **xap.xml** – XML verzija definicije procesne slike, koja omogućava drugim alatima ili aplikacijama da analiziraju kako su podaci mapirani unutar mreže. Koristi se za vizuelizaciju, dijagnostiku i automatsku obradu. \
+
 Ovi fajlovi omogućavaju aplikaciji da ispravno komunicira sa uređajima u POWERLINK mreži prema unaprijed definisanoj konfiguraciji.
 
 #### Podešavanje i pokretanje openConfiguratora kroz Eclipse C&C++ 2020 okruženje
 
-Potrebno je preuzeti Eclipse C&C++ 2020 verziju zbog kompatibilnosti sa openConfigurator plug-in - om, a što se može učiniti klikom na [link](https://www.eclipse.org/downloads/packages/release/2020-03/r). Takođe, potrebno je voditi računa o korištenom operativnom sistemu i u skladu sa tim izabrati verziju za preuzimanje.
+Potrebno je preuzeti Eclipse C&C++ 2020 verziju zbog kompatibilnosti sa openConfigurator plug-in - om, a što se može učiniti klikom na [link](https://www.eclipse.org/downloads/packages/release/2020-03/r). Takođe, potrebno je voditi računa o korištenom operativnom sistemu i u skladu sa tim izabrati verziju za preuzimanje. \
+Nakon preuzimanja, potrebno je raspakovati .zip datoteku u željeni direktorijum. Pošto Eclipse C&C++ 2020 koristi Java 8 verziju, nije potrebno ručno podešavati verziju Java JDK koji će se koristiti. 
+Eclipse se pokreće dvoklikom na .exe datoteku koja se nalazi u raspakovanom direktorijumu. Nakon pokretanja aplikacije, otvara se prozor koji od korisnika zahtijeva da izabere radni direktorijum gdje će se čuvati projekti, postavke projekata i lokalne konfiguracije. 
+![slika]()
+Nakon odabira radnog direktorijuma, otvara se početna strana samog programa. Sada je potrebno dodati plug-in za openPOWERLINK tipove projekta. 
+![slika]()
+![slika]()
 ### Analiza postojećeg koda
 ### Analiza hardverskog dijela
 ### Integracija sistema i testiranje
