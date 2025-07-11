@@ -26,7 +26,7 @@ Ovi fajlovi omogućavaju aplikaciji da ispravno komunicira sa uređajima u POWER
 Potrebno je preuzeti Eclipse C&C++ 2020 verziju zbog kompatibilnosti sa openConfigurator plug-in - om, a što se može učiniti klikom na [link](https://www.eclipse.org/downloads/packages/release/2020-03/r). Takođe, potrebno je voditi računa o korištenom operativnom sistemu i u skladu sa tim izabrati verziju za preuzimanje. \
 Nakon preuzimanja, potrebno je raspakovati .zip datoteku u željeni direktorijum. Pošto Eclipse C&C++ 2020 koristi Java 8 verziju, nije potrebno ručno podešavati verziju Java JDK koji će se koristiti. 
 Eclipse se pokreće dvoklikom na .exe datoteku koja se nalazi u raspakovanom direktorijumu. Nakon pokretanja aplikacije, otvara se prozor koji od korisnika zahtijeva da izabere radni direktorijum gdje će se čuvati projekti, postavke projekata i lokalne konfiguracije. \
-![slika]()
+![slika]() \
 Nakon odabira radnog direktorijuma, otvara se početna strana samog programa. Sada je potrebno dodati plug-in za openPOWERLINK tipove projekta. \
 ![slika]()\
 ![slika]()\
@@ -44,7 +44,11 @@ U dostupnoj implementaciji jedne mreže sa tri čvora - dva CN i jednog MN koris
 | `0x6200`       | `0x01`    | Digitalni izlaz | `UINT8` |
 
 
+***
+
 ### Analiza postojećeg koda
+#### Aplikacija za Manager Node (demo_mn_console)
+#### Aplikacija za Controlled Node (demo_cn_console)
 ### Analiza hardverskog dijela
 ### Integracija sistema i testiranje
 ### Rezultati
