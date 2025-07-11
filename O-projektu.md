@@ -12,7 +12,7 @@ Specifikacije projektnog zadatka odnose se na specifičan prenos podataka i impl
 Svaka POWERLINK mreža opisana je pomoću konfiguracionih fajlova koji definišu topologiju mreže, komunikacione parametre i mapiranje podataka. U tu svrhu koristi se alat *openCONFIGURATOR*, koji omogućava jednostavno vizuelno konfigurisanje MN i CN uređaja u mreži.
 openCONFIGURATOR koristi sledeće fajlove:
 * **XDD (XML Device Description)** – opisuje funkcionalne mogućnosti uređaja, uključujući podržane komunikacione objekte i parametre. Ovaj fajl se koristi kao osnov za dodavanje uređaja u mrežu.
-* **XDC (XML Device Configuration)** – predstavlja konkretnu konfiguraciju uređaja u okviru određene mreže. Na osnovu XDD fajla, korisnik podešava vrijednosti parametara i čuva ih u XDC fajlu. \
+* **XDC (XML Device Configuration)** – predstavlja konkretnu konfiguraciju uređaja u okviru određene mreže. Na osnovu XDD fajla, korisnik podešava vrijednosti parametara i čuva ih u XDC fajlu. 
 
 Na osnovu definisane konfiguracije, openCONFIGURATOR generiše izlazne fajlove poput mnobd.cdc, xap.h i xap.xml, koji se koriste u aplikaciji za inicijalizaciju i upravljanje POWERLINK mrežom:
 * **mnobd.cdc** (Master Node Object Dictionary) – sadrži kompletnu konfiguraciju mreže, uključujući sve Controlled Node uređaje, njihove komunikacione parametre i mapiranja. Koristi se za inicijalizaciju i podešavanje Master Node-a u toku pokretanja mreže.
@@ -48,6 +48,86 @@ U dostupnoj implementaciji jedne mreže sa tri čvora - dva CN i jednog MN koris
 
 ### Analiza postojećeg koda
 #### Aplikacija za Manager Node (demo_mn_console)
+
+Ova aplikacija predstavlja demonstraciju upravljačke aplikacije (MN) u POWERLINK mreži sa efektom "trčećeg svjetla" (running light). Aplikacija šalje 8-bitne digitalne izlaze prema CN čvorovima, pri čemu se brzina efekta kontroliše na osnovu digitalnih ulaza koje prima sa CN-ova. \
+Struktura aplikacije: 
+* Na početku se definiše broj LED bitova, maksimalan broj čvorova, i početna brzina animacije.
+```c
+#define DEFAULT_MAX_CYCLE_COUNT 20
+#define APP_LED_COUNT_1         8
+#define APP_LED_MASK_1          (1 << (APP_LED_COUNT_1 - 1))
+#define MAX_NODES               255
+```
+* Potom se definiše struktura kojom se prati stanje svih CN čvorova.
+```c
+typedef struct
+{
+    UINT leds;
+    UINT ledsOld;
+    UINT input;
+    UINT inputOld;
+    UINT period;
+    int  toggle;
+} APP_NODE_VAR_T;
+```
+* Svaki CN dobija svoj ```APP_NODE_VAR_T```, a svi parametri se inicijalizuju na nulu. Poziva se funkcija ```initProcessImage()``` da bi se rezervisala i povezala memorija za procesnu sliku (input/output).
+```c
+int aUsedNodeIds_l[] = {1, 32, 110, 0};  // ID-evi CN-ova koji se koriste
+APP_NODE_VAR_T aNodeVar_l[MAX_NODES];   // Svaki CN ima svoje stanje
+```
+* Glavni dio programa - funkcija ```processSync() ```
+1. Čekanje i razmjena sa čvorovima
+```c
+oplk_waitSyncEvent(100000);
+oplk_exchangeProcessImageOut();
+```
+2. Čitanje digitalnih ulaza
+```c
+aNodeVar_l[0].input = pProcessImageOut_l->CN1_DigitalInput_00h_AU8_DigitalInput;
+```
+Ulazi se čitaju iz procesne slike (npr. CN1 šalje stanje dugmeta). 
+
+3. Generisanje "trčećeg svjetla"
+```c
+aNodeVar_l[i].period = (aNodeVar_l[i].input == 0) ? 1 : (aNodeVar_l[i].input * 20);
+```
+Ulaz određuje brzinu efekta trčećeg svjetla. Ako je 0, promjena stanja LE dioda se brzo izvršava, inače je proporcionalno usporena.
+```c
+if (cnt_l % aNodeVar_l[i].period == 0)
+{
+    if (aNodeVar_l[i].leds == 0x00)
+    {
+        aNodeVar_l[i].leds = 0x1;
+        aNodeVar_l[i].toggle = 1;
+    }
+    else
+    {
+        if (aNodeVar_l[i].toggle)
+        {
+            aNodeVar_l[i].leds <<= 1;
+            if (aNodeVar_l[i].leds == APP_LED_MASK_1)
+                aNodeVar_l[i].toggle = 0;
+        }
+        else
+        {
+            aNodeVar_l[i].leds >>= 1;
+            if (aNodeVar_l[i].leds == 0x01)
+                aNodeVar_l[i].toggle = 1;
+        }
+    }
+}
+```
+LED se pomjera lijevo ili desno u zavisnosti od toggle stanja. 
+
+4. Slanje izlaza nazad ka CN čvorovima
+```c
+pProcessImageIn_l->CN1_DigitalOutput_00h_AU8_DigitalOutput = aNodeVar_l[0].leds;
+```
+Ova linija postavlja izlaz ka CN1 — tj. LED stanje koje treba prikazati na tom čvoru.
+
+
+Implementirana je mreža u kojoj je na jedan CN povezano dugme čijim se pritiskanjem mijenja brzina prikazivanja trčećeg svjetla na LE diodama koje su povezane na ostale CN čvorove u mreži. Upravljanje mrežom i prosljeđivanje podataka među CN čvorovima vrši Manager Node (MN).
+
 #### Aplikacija za Controlled Node (demo_cn_console)
 ### Analiza hardverskog dijela
 ### Integracija sistema i testiranje
