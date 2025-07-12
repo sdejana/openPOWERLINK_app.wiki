@@ -127,9 +127,9 @@ Ova linija postavlja izlaz ka CN1 — tj. LED stanje koje treba prikazati na tom
 
 U ```main.c``` datoteci implementirana je **glavna funkcija** i tok rada za konzolnu MN (Managing Node) aplikaciju u openPOWERLINK mreži. \
 Glavni dijelovi su funkcije: 
-- `main()` – Ulazna tačka programa
+- `main()` – Ulazna tačka programa (omogućava korisniku da resetuje čvor, izađe iz aplikacije i slično)
 - `initPowerlink()` – Inicijalizacija openPOWERLINK steka
-- `loopMain()` – Glavna petlja aplikacije
+- `loopMain()` – Glavna petlja aplikacije (u kojoj se izvršava sama logika upravljanja)
 - `shutdownPowerlink()` – Gasi POWERLINK komunikaciju
 - `getOptions()` – Parsira komandne argumente
 
