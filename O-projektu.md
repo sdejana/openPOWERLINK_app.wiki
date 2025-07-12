@@ -1,7 +1,7 @@
 ## Analiza zahtjeva 
 
 Specifikacije projektnog zadatka odnose se na specifičan prenos podataka i implementaciju sljedećih funkcionalnosti:
-* Konfigurisanje POWERLINK mreže koju čine tri Raspberry Pi uređaja, od kojih su dva CN (_Controlled Node_) čvora i jedan je MN (_Manager Node_).
+* Konfigurisanje POWERLINK mreže koju čine tri Raspberry Pi uređaja, od kojih su dva CN (_Controlled Node_) čvora i jedan je MN (_Managing Node_).
 * Jednobitni prenos kroz mrežu.
 * Uvezivanje dugmeta i LED tako da se dugmetom koje je povezano na jedan uređaj kontroliše LED na drugom uređaju (pritisnuto dugme uključuje diodu).
 
@@ -125,8 +125,13 @@ pProcessImageIn_l->CN1_DigitalOutput_00h_AU8_DigitalOutput = aNodeVar_l[0].leds;
 ```
 Ova linija postavlja izlaz ka CN1 — tj. LED stanje koje treba prikazati na tom čvoru.
 
-
-Implementirana je mreža u kojoj je na jedan CN povezano dugme čijim se pritiskanjem mijenja brzina prikazivanja trčećeg svjetla na LE diodama koje su povezane na ostale CN čvorove u mreži. Upravljanje mrežom i prosljeđivanje podataka među CN čvorovima vrši Manager Node (MN).
+U ```main.c``` datoteci implementirana je **glavna funkcija** i tok rada za konzolnu MN (Managing Node) aplikaciju u openPOWERLINK mreži. \
+Glavni dijelovi su funkcije: 
+- `main()` – Ulazna tačka programa
+- `initPowerlink()` – Inicijalizacija openPOWERLINK steka
+- `loopMain()` – Glavna petlja aplikacije
+- `shutdownPowerlink()` – Gasi POWERLINK komunikaciju
+- `getOptions()` – Parsira komandne argumente
 
 #### Aplikacija za Controlled Node (demo_cn_console)
 ### Analiza hardverskog dijela
