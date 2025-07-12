@@ -133,7 +133,64 @@ Glavni dijelovi su funkcije:
 - `shutdownPowerlink()` – Isključuje POWERLINK komunikaciju
 - `getOptions()` – Parsira komandne argumente
 
+***
+
 #### Aplikacija za Controlled Node (demo_cn_console)
+
+Ova aplikacija predstavlja demonstraciju konfiguracije **Controlled Node-a (CN)** u POWERLINK mreži. Simulira jednostavan ulazno-izlazni uređaj koji koristi jedan bajt digitalnog ulaza i izlaza.
+CN učestvuje u PDO razmjeni podataka sa MN (Managing Node), pri čemu: 
+* prima 8-bitne izlazne podatke (npr. stanje LED dioda) 
+* šalje 8-bitne ulazne podatke (npr. stanje dugmadi).
+
+**Struktura aplikacije:** 
+
+1. Na početku se definišu ulazna i izlazna procesna slika:
+```c
+typedef struct {
+   UINT8 digitalIn;
+} PI_IN;
+
+typedef struct {
+   UINT8 digitalOut;
+} PI_OUT;
+```
+Ulaz (`digitalIn`) i izlaz (`digitalOut`) predstavljaju po 1 bajt (8 bitova).
+
+2. Potom se vrši inicijalizacija aplikacije: `initApp()`
+```c
+ret = oplk_allocProcessImage(sizeof(PI_IN), sizeof(PI_OUT)); // rezervisanje prostora sa procesnu sliku
+```
+Potrebno je povezati polja `PI_IN` i `PI_OUT` sa odgovarajućim objektima u rječniku podataka (Object dictionary). 
+```c
+ret = oplk_linkProcessImageObject(0x6000, 0x01, offsetof(PI_IN, digitalIn), FALSE, obdSize, &varEntries); 
+ret = oplk_linkProcessImageObject(0x6200, 0x01, offsetof(PI_OUT, digitalOut), TRUE, obdSize, &varEntries);
+```
+
+Glavni dio aplikacije je funkcija `processSync()`. Ona se sastoji iz nekoliko koraka.
+* Čeka se dolazak Sync eventa:
+```c 
+oplk_waitSyncEvent(100000); 
+```
+* Ažurira se izlazna procesna slika (čita šta je MN poslao CN-u):
+```c 
+ret = oplk_exchangeProcessImageOut();
+```
+```c
+digitalOut_l = pProcessImageOut_l->digitalOut;
+```
+* Potom se piše u ulaznu procesnu sliku (šalje šta CN trenutno vidi MN-u):
+```c
+pProcessImageIn_l->digitalIn = digitalIn_l;
+ret = oplk_exchangeProcessImageIn();
+```
+
+Ostale funkcije koje se koriste odnose se na upravljanje ulazima i prikaz izlaza:
+* `setupInputs()` – postavlja početno stanje digitalnih ulaza na 00000001 (prva LED uključena).
+* `increaseInputs()` – pomjera aktivni bit ulaza ulijevo (<<), ali tako da se nakon pomjeranja osmog bita vraća na prvi bit.
+* `decreaseInputs()` – pomjera aktivni bit udesno (>>).
+* `printInputs() / printOutputs()` – ispisuju trenutno stanje ulaza i izlaza u obliku *-*-*-*- (* <=> ,,1", - <=> ,,0").
+
+
 ### Analiza hardverskog dijela
 ### Integracija sistema i testiranje
 ### Rezultati
