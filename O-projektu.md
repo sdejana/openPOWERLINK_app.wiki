@@ -47,7 +47,7 @@ U dostupnoj implementaciji jedne mreže sa tri čvora - dva CN i jednog MN koris
 ***
 
 ### Analiza postojećeg koda
-#### Aplikacija za Manager Node (demo_mn_console)
+#### Aplikacija za Managing Node (demo_mn_console)
 
 Ova aplikacija predstavlja demonstraciju upravljačke aplikacije (MN) u POWERLINK mreži sa efektom "trčećeg svjetla" (running light). Aplikacija šalje 8-bitne digitalne izlaze prema CN čvorovima, pri čemu se brzina efekta kontroliše na osnovu digitalnih ulaza koje prima sa CN-ova. \
 Struktura aplikacije: 
