@@ -130,7 +130,7 @@ Glavni dijelovi su funkcije:
 - `main()` – Ulazna tačka programa (omogućava korisniku da resetuje čvor, izađe iz aplikacije i slično)
 - `initPowerlink()` – Inicijalizacija openPOWERLINK steka
 - `loopMain()` – Glavna petlja aplikacije (u kojoj se izvršava sama logika upravljanja)
-- `shutdownPowerlink()` – Gasi POWERLINK komunikaciju
+- `shutdownPowerlink()` – Isključuje POWERLINK komunikaciju
 - `getOptions()` – Parsira komandne argumente
 
 #### Aplikacija za Controlled Node (demo_cn_console)
