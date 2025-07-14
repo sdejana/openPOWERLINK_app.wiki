@@ -19,4 +19,4 @@ U ovoj sekciji su samo pobrojani alati koji su korišćeni pri izradi zadatka, a
 [openPOWERLINK repozitorijum](https://github.com/OpenAutomationTechnologies/openPOWERLINK_V2.git) \
 [Eclipse C&C++ 2020](https://www.eclipse.org/downloads/packages/release/2020-03/r) \
 [Open configurator (Eclipse plug-in)](https://sourceforge.net/projects/openconf/) \
-[Visual Studio Code](https://code.visualstudio.com/) \
+[Visual Studio Code](https://code.visualstudio.com/) 
