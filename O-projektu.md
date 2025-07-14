@@ -182,7 +182,7 @@ LED je povezana sa otpornikom da bi se ograničila struja koja će proteći kroz
 
 Raspberry Pi uređaji su preko mrežnih kablova i hub-a povezani u jednu mrežu. 
 
-![network](https://github.com/sdejana/openPOWERLINK_app/tree/main/imgs/network.png)
+![network](https://github.com/sdejana/openPOWERLINK_app/blob/main/imgs/network.png)
  
 ***
 
