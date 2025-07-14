@@ -184,5 +184,27 @@ Raspberry Pi uređaji su preko mrežnih kablova i hub-a povezani u jednu mrežu.
 
 ![network](/imgs/network.png)
  
+***
+
 ### Integracija sistema i testiranje
+
+Integracija sistema podrazumijeva povezivanje svih komponenata u funkcionalnu cjelinu – kako hardverski, tako i softverski. Hardverska integracija uključuje povezivanje Managing Node-a (MN) i Controlled Node-a (CN) u zajedničku Ethernet mrežu, kao i ispravno spajanje ulazno/izlaznih uređaja (dugmeta i LE diode) na GPIO pinove odgovarajućih Raspberry Pi uređaja.
+
+Softverska integracija obuhvata:
+
+* konfiguraciju POWERLINK mreže korištenjem openCONFIGURATOR-a ili korištenjem podrazumijevane konfiguracije,
+
+* pokretanje MN i CN aplikacija na odgovarajućim Raspberry Pi uređajima.
+
+Nakon povezivanja i pokretanja aplikacija, izvršeno je funkcionalno testiranje sistema. Dugme povezano na CN1 se koristi za slanje ulaznog signala MN-u. Kada MN primi signal, kao odgovor upravlja LE diodom na CN110 (uključuje je ili isključuje) i ta promjena se može direktno posmatrati.
+
+Prilikom testiranja uočen je ispravan rad mreže i prenos signala, što potvrđuje uspješnu integraciju. Međutim, primjećuje se relativno spora reakcija sistema. Postoji nekoliko razloga za to:
+
+* Korištenje wiringPi biblioteke za upravljanje GPIO pinovima, koja nije optimalna za real-time aplikacije jer koristi sporiji pristup preko sysfs interfejsa.
+
+* Ciklus komunikacije u openPOWERLINK mreži koji zavisi od konfigurisanog perioda razmjene podataka između čvorova.
+
+* Overhead u mrežnoj komunikaciji, naročito ako se koristi virtuelna mašina za MN.
+
 ### Rezultati
+Uprkos navedenim kašnjenjima, sistem je funkcionalan i uspješno demonstrira funkcionalnosti koje su tražene tekstom zadatka. Kako nije zadano kašnjenje koje je dozvoljeno, nije moguće izvesti zaključak da li sistem ima pravovremenu reakciju.
