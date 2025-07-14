@@ -17,32 +17,11 @@ openCONFIGURATOR koristi sledeće fajlove:
 Na osnovu definisane konfiguracije, openCONFIGURATOR generiše izlazne fajlove poput mnobd.cdc, xap.h i xap.xml, koji se koriste u aplikaciji za inicijalizaciju i upravljanje POWERLINK mrežom:
 * **mnobd.cdc** (Master Node Object Dictionary) – sadrži kompletnu konfiguraciju mreže, uključujući sve Controlled Node uređaje, njihove komunikacione parametre i mapiranja. Koristi se za inicijalizaciju i podešavanje Master Node-a u toku pokretanja mreže.
 * **xap.h** – generisani C header fajl koji sadrži strukture koje opisuju procesnu sliku (process image). Može se direktno uključiti u izvorni kod aplikacije, omogućavajući programski pristup ulaznim i izlaznim podacima uređaja.
-* **xap.xml** – XML verzija definicije procesne slike, koja omogućava drugim alatima ili aplikacijama da analiziraju kako su podaci mapirani unutar mreže. Koristi se za vizuelizaciju, dijagnostiku i automatsku obradu. \
+* **xap.xml** – XML verzija definicije procesne slike, koja omogućava drugim alatima ili aplikacijama da analiziraju kako su podaci mapirani unutar mreže. Koristi se za vizuelizaciju, dijagnostiku i automatsku obradu. 
 
 Ovi fajlovi omogućavaju aplikaciji da ispravno komunicira sa uređajima u POWERLINK mreži prema unaprijed definisanoj konfiguraciji.
 
-#### Podešavanje i pokretanje openConfiguratora kroz Eclipse C&C++ 2020 okruženje
-
-Potrebno je preuzeti Eclipse C&C++ 2020 verziju zbog kompatibilnosti sa openConfigurator plug-in - om, a što se može učiniti klikom na [link](https://www.eclipse.org/downloads/packages/release/2020-03/r). Takođe, potrebno je voditi računa o korištenom operativnom sistemu i u skladu sa tim izabrati verziju za preuzimanje. \
-Nakon preuzimanja, potrebno je raspakovati .zip datoteku u željeni direktorijum. Pošto Eclipse C&C++ 2020 koristi Java 8 verziju, nije potrebno ručno podešavati verziju Java JDK koji će se koristiti. 
-Eclipse se pokreće dvoklikom na .exe datoteku koja se nalazi u raspakovanom direktorijumu. Nakon pokretanja aplikacije, otvara se prozor koji od korisnika zahtijeva da izabere radni direktorijum gdje će se čuvati projekti, postavke projekata i lokalne konfiguracije. \
-![slika]() \
-Nakon odabira radnog direktorijuma, otvara se početna strana samog programa. Sada je potrebno dodati plug-in za openPOWERLINK tipove projekta. \
-![slika]()\
-![slika]()\
-Moguće je odabrati postojeću POWERLINK mrežu, te je uvesti kao projekat, a potom analizirati čvorove u mreži i konfiguraciju.
-![slika]() \
-U dostupnoj implementaciji jedne mreže sa tri čvora - dva CN i jednog MN koristi se osmobitni prenos podataka. Neke od osnovnih osobina su: 
-- **Veličina procesne slike:**
-  - Ulaz: `1 byte` po CN čvoru
-  - Izlaz: `1 byte` po CN čvoru
-- **PDO mapiranje (Object Dictionary)**
-
-| Objekat (indeks)        | Podobjekat (podindeks) | Opis                      | Tip    |
-|----------------|-----------|---------------------------|--------|
-| `0x6000`       | `0x01`    | Digitalni ulaz   | `UINT8` |
-| `0x6200`       | `0x01`    | Digitalni izlaz | `UINT8` |
-
+Kako je specifikacijama projektnog zadatka bilo zadano da se vrši jednobitni prenos, kroz openCONFIGURATOR je pokušano mapirati BOOL tip podatka za prenos kroz mrežu. Međutim, BOOL podatak je zapravo tipa UINT8, s tim da se koristi samo posljednji bit. Dakle, bez obzira na izmjene u .xdd fajlovima, prenos se i dalje zapravo vrši u obliku osmobitnih podataka. Ukoliko se pokuša eksplicitno izmijeniti veličina podataka koji se prenose, sam konfigurator će prijaviti greške pri blidanju datoteka.
 
 ***
 
@@ -190,7 +169,20 @@ Ostale funkcije koje se koriste odnose se na upravljanje ulazima i prikaz izlaza
 * `decreaseInputs()` – pomjera aktivni bit udesno (>>).
 * `printInputs() / printOutputs()` – ispisuju trenutno stanje ulaza i izlaza u obliku *-*-*-*- (* <=> ,,1", - <=> ,,0").
 
+U `main.c` se na sličan način kao i za MN korisniku nude opcije za upravljanje mrežom, s tim da su te opcije sada zapravo - postavi ulaze, uvećaj ulaze, smanji ulaze, ispiši ulaze ili izlaze. 
+
+***
 
 ### Analiza hardverskog dijela
+
+Mreža se sastoji iz tri Raspberry Pi uređaja, mrežnih (Ethernet) kablova, hub-a, 330Ω i 10kΩ otpornika, jednog dugmeta i jedne LED, te napajanja. Po potrebi se mogu povezati npr. tastatura, te ekran na Raspberry Pi uređaj kako bi se mogla vršiti interakcija sa mrežom (npr. kroz aplikaciju MN).
+
+Dugme je povezano u pull-down konfiguraciji, odnosno, na izlazu se definiše logička nula kada dugme nije pritisnuto, a logička jedinica kada jeste. 
+LED je povezana sa otpornikom da bi se ograničila struja koja će proteći kroz nju, odnosno, da bi se zaštitila od oštećenja. 
+
+Raspberry Pi uređaji su preko mrežnih kablova i hub-a povezani u jednu mrežu. 
+
+[!network](/imgs/network.png)
+ 
 ### Integracija sistema i testiranje
 ### Rezultati
